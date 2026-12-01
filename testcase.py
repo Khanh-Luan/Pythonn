@@ -1,0 +1,7 @@
+GTA6
+SERVER: ON
+FPS: 90
+Player: BIMBIMBAMBAM
+Character: JASON
+ACTIVE: push
+GUN: MP40
