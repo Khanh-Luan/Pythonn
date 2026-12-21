@@ -6,68 +6,59 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      const savedScheme = localStorage.getItem("color-scheme");
-      if (savedScheme === "light" || savedScheme === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-      }
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
     } catch (_) {}
   </script>
-  <title>PyArena — Luyện Thi Python IPPA233277</title>
-
-  <link rel="stylesheet" href="/styles.css?v=2.1">
-  <script defer src="/app.js?v=2.1"></script>
+  <title>PyArena v3 — Lý Thuyết Cô Thể &amp; Thi Thử Python 75p (IPPA233277)</title>
+  <link rel="stylesheet" href="/styles.css?v=3.0">
+  <script defer src="/diagrams.js?v=3.0"></script>
+  <script defer src="/app.js?v=3.0"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
 
-  <!-- ==================== TẦNG 1: TOP NAVIGATION BAR ==================== -->
+  <!-- ==================== TOP BAR: 2 TRỤ CỘT CHÍNH (LÝ THUYẾT | LUYỆN TẬP & THI THỬ) ==================== -->
   <header class="top-nav">
     <div class="nav-left">
       <div class="brand-box">
-        <span class="brand-badge" aria-hidden="true">{ }</span>
+        <span class="brand-badge" aria-hidden="true">Py</span>
         <div class="brand-text">
           <span class="brand-title">PyArena</span>
-          <span class="brand-sub">IPPA233277 · Ôn Thi Python</span>
+          <span class="brand-sub">IPPA233277 · Cô Phan Thị Thể</span>
         </div>
       </div>
 
-      <nav aria-label="Chế độ luyện tập và thi thử" class="main-tabs" role="tablist">
-        <button type="button" role="tab" id="nav-oop" aria-selected="true" aria-controls="view-oop" class="nav-tab active">
-          <span aria-hidden="true">&#8984;</span>
-          <span>Luyện Code OOP</span>
-          <span class="nav-chip">6 bài</span>
+      <nav class="pillar-switch" role="tablist" aria-label="Hai khu vực học tập chính">
+        <button type="button" role="tab" id="pillar-theory" aria-selected="true" class="pillar-btn active">
+          <span aria-hidden="true">&#128214;</span>
+          <span>Lý Thuyết (Slide Cô Thể)</span>
+          <span class="pillar-chip">10 phần</span>
         </button>
-        <button type="button" role="tab" id="nav-trace" aria-selected="false" aria-controls="view-trace" class="nav-tab">
-          <span aria-hidden="true">&#9998;</span>
-          <span>Đọc Code &amp; Trace</span>
-          <span class="nav-chip">15 bài</span>
-        </button>
-        <button type="button" role="tab" id="nav-mcq" aria-selected="false" aria-controls="view-mcq" class="nav-tab">
-          <span aria-hidden="true">&#9745;</span>
-          <span>Trắc Nghiệm</span>
-          <span class="nav-chip">120 câu</span>
-        </button>
-        <button type="button" role="tab" id="nav-exam" aria-selected="false" aria-controls="view-exam" class="nav-tab">
-          <span aria-hidden="true">&#9201;</span>
-          <span>Thi Thử 90p</span>
-          <span class="nav-chip">50 TN + 1 OOP</span>
+        <button type="button" role="tab" id="pillar-practice" aria-selected="false" class="pillar-btn">
+          <span aria-hidden="true">&#9889;</span>
+          <span>Luyện Tập &amp; Thi Thử 75p</span>
+          <span class="pillar-chip">220 TN · 6 OOP</span>
         </button>
       </nav>
     </div>
 
     <div class="nav-right">
-      <div class="status-pill" title="Số bài OOP đã đạt 10/10">
-        <span class="status-dot dot-green" aria-hidden="true"></span>
-        <span id="pill-oop-ac">OOP: 0/6 AC</span>
+      <div class="status-pill" title="Tiến độ đọc lý thuyết">
+        <span class="status-dot dot-purple" aria-hidden="true"></span>
+        <span id="pill-theory-done">LT: 0/10</span>
       </div>
       <div class="status-pill" title="Số câu trắc nghiệm đã làm đúng">
         <span class="status-dot dot-blue" aria-hidden="true"></span>
-        <span id="pill-mcq-done">TN: 0/120</span>
+        <span id="pill-mcq-done">TN: 0/220</span>
       </div>
-      <div class="status-pill" title="Sandbox Python 3 sẵn sàng">
+      <div class="status-pill" title="Số bài tự luận OOP đạt 10/10">
         <span class="status-dot dot-green" aria-hidden="true"></span>
-        <span>Python 3 · Public</span>
+        <span id="pill-oop-ac">OOP: 0/6</span>
       </div>
+      <button type="button" id="quick-theory-btn" class="btn-outline btn-sm" hidden title="Mở nhanh Tờ A4 / Lý thuyết không mất bài đang làm">
+        &#128214; Tra cứu nhanh
+      </button>
       <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Đổi giao diện sáng hoặc tối">
         <span class="theme-label-dark" aria-hidden="true">&#9728;</span>
         <span class="theme-label-light" aria-hidden="true">&#9790;</span>
@@ -76,450 +67,459 @@
   </header>
 
   <main id="main-content" tabindex="-1" class="app-main">
-    <!-- ==================== VIEW 1: LUYỆN CODE OOP (MẶC ĐỊNH) ==================== -->
-    <section id="view-oop" role="tabpanel" aria-labelledby="nav-oop" class="view-pane">
-      <!-- Tầng 2: Sub-header tác vụ giống DSA Arena -->
-      <div class="sub-toolbar">
-        <div class="sub-left">
-          <button type="button" id="open-drawer-btn" class="btn-outline">
-            <span aria-hidden="true">&#9776;</span>
-            <span>Danh sách bài</span>
-            <span class="mini-count" id="oop-total-count">6</span>
-          </button>
-          <div class="prev-next-group">
-            <button type="button" id="oop-prev-btn" class="icon-square-btn" aria-label="Bài OOP trước">&lt;</button>
-            <button type="button" id="oop-next-btn" class="icon-square-btn" aria-label="Bài OOP tiếp theo">&gt;</button>
+    <!-- ====================================================================== -->
+    <!-- BÊN 1: LÝ THUYẾT CÔ THỂ (ĐẦY ĐỦ 9 CHƯƠNG + TỜ A4 PHÒNG THI)            -->
+    <!-- ====================================================================== -->
+    <section id="panel-theory" role="tabpanel" aria-labelledby="pillar-theory" class="pillar-panel">
+      <div class="theory-layout">
+        <aside class="pane-card theory-sidebar scroller" aria-label="Mục lục 10 chương lý thuyết">
+          <div class="theory-side-head">
+            <h2>Giáo trình Cô Thể</h2>
+            <p class="muted-text" style="font-size:.78rem;margin:2px 0 8px">Bám sát slide w01 → w14 + Tờ A4</p>
+            <input type="search" id="theory-search" class="search-input" placeholder="Tìm nhanh: loc, lambda, axis, pie..." aria-label="Tìm kiến thức lý thuyết">
           </div>
-          <span id="oop-breadcrumb" class="sub-title">OOP01 — Hệ thống Đội xe Giao hàng</span>
-        </div>
+          <nav id="theory-toc" class="theory-toc" aria-label="Danh sách chương"></nav>
+        </aside>
 
-        <div class="sub-center">
-          <button type="button" id="run-code-btn" class="btn-dark" title="Ctrl + Enter">
-            <span aria-hidden="true">&#9654;</span>
-            <span>Chạy thử</span>
-          </button>
-          <button type="button" id="grade-code-btn" class="btn-green" title="Ctrl + Shift + Enter">
-            <span aria-hidden="true">&#10003;</span>
-            <span>Chấm bài</span>
-          </button>
-        </div>
-
-        <div class="sub-right">
-          <span class="kbd-hint">Ctrl+Enter: Chạy &bull; Ctrl+Shift+Enter: Chấm</span>
-        </div>
-      </div>
-
-      <!-- Khung chia đôi LeetCode / DSA Arena -->
-      <div class="ide-split" id="ide-split">
-        <!-- Cột trái: Đề bài / Gợi ý & UML / Lời giải / Lịch sử nộp -->
-        <article class="pane-card left-pane">
-          <div class="inner-tabs" role="tablist" aria-label="Thông tin bài tập OOP">
-            <button type="button" role="tab" id="ltab-desc" aria-selected="true" class="inner-tab active">Đề bài</button>
-            <button type="button" role="tab" id="ltab-uml" aria-selected="false" class="inner-tab">Gợi ý &amp; UML</button>
-            <button type="button" role="tab" id="ltab-sol" aria-selected="false" class="inner-tab">Lời giải mẫu</button>
-            <button type="button" role="tab" id="ltab-hist" aria-selected="false" class="inner-tab">
-              <span>Lịch sử nộp</span>
-              <span class="mini-count" id="hist-count">0</span>
-            </button>
-          </div>
-
-          <!-- Inner Panel 1: Đề bài -->
-          <div id="lpanel-desc" class="inner-body scroller">
-            <h1 id="prob-title" class="prob-heading">Đang tải đề bài...</h1>
-            <div class="prob-badges" id="prob-badges"></div>
-            <p id="prob-summary" class="prob-summary"></p>
-
-            <div class="spec-box">
-              <div class="spec-box-title">ĐẶC TẢ LỚP &amp; CÔNG THỨC</div>
-              <div class="table-wrap">
-                <table class="spec-table">
-                  <thead id="prob-spec-head"></thead>
-                  <tbody id="prob-spec-body"></tbody>
-                </table>
-              </div>
+        <article class="pane-card theory-article" id="theory-article">
+          <div class="theory-header">
+            <div>
+              <div class="prob-badges" id="th-badges"></div>
+              <h1 id="th-title" class="prob-heading">Đang tải giáo trình cô Thể...</h1>
+              <p id="th-summary" class="prob-summary"></p>
             </div>
-
-            <div class="spec-box">
-              <div class="spec-box-title">YÊU CẦU CHI TIẾT TỪNG Ý</div>
-              <ul id="prob-req-list" class="req-list"></ul>
-            </div>
-
-            <div class="spec-box">
-              <div class="spec-box-head">
-                <span class="spec-box-title">VÍ DỤ CHẠY THỬ (TỰ TEST)</span>
-                <button type="button" id="load-sample-btn" class="link-action-btn">&#8627; Nạp vào Tự chạy thử</button>
-              </div>
-              <pre role="region" aria-label="Ví dụ sử dụng các lớp" tabindex="0" class="code-pre scroller"><code id="prob-sample-code"></code></pre>
+            <div class="theory-head-actions">
+              <button type="button" id="th-mark-done-btn" class="btn-outline">&#10003; Đánh dấu đã ôn</button>
+              <button type="button" id="th-print-a4-btn" class="btn-dark" hidden>&#128424; In Tờ A4</button>
+              <button type="button" id="th-go-practice-btn" class="btn-green">Luyện chương này &rarr;</button>
             </div>
           </div>
 
-          <!-- Inner Panel 2: Gợi ý & UML -->
-          <div id="lpanel-uml" class="inner-body scroller" hidden>
-            <div class="spec-box">
-              <div class="spec-box-title">SƠ ĐỒ LỚP UML &amp; QUAN HỆ</div>
-              <pre role="region" aria-label="Sơ đồ lớp UML" tabindex="0" class="uml-pre scroller"><code id="prob-uml"></code></pre>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-title">GỢI Ý GIẢI QUYẾT TỪNG Ý</div>
-              <div id="prob-hints" class="hints-stack"></div>
-            </div>
-          </div>
+          <div id="th-content" class="theory-body"></div>
 
-          <!-- Inner Panel 3: Lời giải mẫu -->
-          <div id="lpanel-sol" class="inner-body scroller" hidden>
-            <div class="sol-toolbar">
-              <span class="muted-text">Lời giải chuẩn đạt 10/10 điểm qua tất cả test cases.</span>
-              <div class="sol-actions">
-                <button type="button" id="copy-sol-btn" class="btn-outline">Sao chép</button>
-                <button type="button" id="apply-sol-btn" class="btn-green">Nạp vào Editor</button>
-              </div>
-            </div>
-            <pre role="region" aria-label="Code lời giải mẫu" tabindex="0" class="code-pre scroller"><code id="prob-solution-code"></code></pre>
-          </div>
-
-          <!-- Inner Panel 4: Lịch sử nộp -->
-          <div id="lpanel-hist" class="inner-body scroller" hidden>
-            <div id="prob-history-list" class="history-list"></div>
+          <div class="theory-footer-nav">
+            <button type="button" id="th-prev-btn" class="btn-outline">&larr; Chương trước</button>
+            <button type="button" id="th-next-btn" class="btn-outline">Chương tiếp &rarr;</button>
           </div>
         </article>
-
-        <div class="split-resizer" id="split-resizer" role="separator" aria-orientation="vertical" aria-label="Kéo đổi chiều rộng khung đề và code" tabindex="0"></div>
-
-        <!-- Cột phải: Code Editor + Dock Test Cases / Tự chạy thử / Kết quả -->
-        <div class="right-pane">
-          <div class="pane-card editor-card">
-            <div class="editor-head">
-              <div class="editor-head-left">
-                <span class="lang-tag">Python 3</span>
-                <label for="template-select" class="visually-hidden">Chọn mẫu code</label>
-                <select id="template-select" class="select-compact">
-                  <option value="starter">Khung mẫu bài này</option>
-                  <option value="abc">Khung ABC + @property</option>
-                  <option value="basic">Khung Class cơ bản</option>
-                </select>
-                <button type="button" id="apply-template-btn" class="link-action-btn">Áp dụng mẫu</button>
-              </div>
-              <div class="editor-head-right">
-                <span id="save-indicator" class="save-state">Đã lưu</span>
-                <button type="button" id="font-dec-btn" class="mini-tool-btn" aria-label="Giảm cỡ chữ">A-</button>
-                <button type="button" id="font-inc-btn" class="mini-tool-btn" aria-label="Tăng cỡ chữ">A+</button>
-                <button type="button" id="copy-editor-btn" class="mini-tool-btn" title="Sao chép code" aria-label="Sao chép code">&#10063;</button>
-                <button type="button" id="download-py-btn" class="mini-tool-btn" title="Tải file .py" aria-label="Tải file Python">&#8681;</button>
-              </div>
-            </div>
-            <div class="editor-body" id="editor-body">
-              <textarea id="code-editor" aria-label="Trình soạn thảo code Python" spellcheck="false"></textarea>
-            </div>
-          </div>
-
-          <!-- Dock dưới: Test mẫu / Tự chạy thử / Kết quả chấm -->
-          <div class="pane-card dock-card">
-            <div class="dock-head">
-              <div class="inner-tabs" role="tablist" aria-label="Khung kiểm tra và chạy code">
-                <button type="button" role="tab" id="dtab-tests" aria-selected="true" class="inner-tab active">Test Cases</button>
-                <button type="button" role="tab" id="dtab-scratch" aria-selected="false" class="inner-tab">Tự chạy thử</button>
-                <button type="button" role="tab" id="dtab-result" aria-selected="false" class="inner-tab">Kết quả chấm</button>
-              </div>
-              <span id="dock-status-text" class="dock-status">Chưa chạy test</span>
-            </div>
-
-            <!-- Dock 1: Test Cases pills & chi tiết -->
-            <div id="dpanel-tests" class="dock-body scroller">
-              <div id="test-pills-row" class="test-pills-row"></div>
-              <div id="test-detail-box" class="test-detail-box"></div>
-            </div>
-
-            <!-- Dock 2: Tự chạy thử (Scratch code) -->
-            <div id="dpanel-scratch" class="dock-body scroller" hidden>
-              <div class="scratch-head">
-                <label for="scratch-editor" class="muted-text">Viết đoạn kiểm tra nhanh của bạn bên dưới rồi bấm <strong>Chạy thử</strong> (tự động ghép chạy cùng các class ở trên):</label>
-                <button type="button" id="clear-scratch-btn" class="link-action-btn">Xóa test</button>
-              </div>
-              <textarea id="scratch-editor" class="scratch-textarea" rows="5" spellcheck="false" placeholder="# Ví dụ: tạo đối tượng và print() để tự kiểm tra..."></textarea>
-            </div>
-
-            <!-- Dock 3: Kết quả chấm & Console Output -->
-            <div id="dpanel-result" class="dock-body scroller" hidden>
-              <div id="grade-banner" class="grade-banner muted-text">Nhấn Chạy thử hoặc Chấm bài để xem kết quả chi tiết.</div>
-              <div id="grade-cases-list" class="grade-cases-list"></div>
-              <pre role="region" aria-label="Console output" tabindex="0" class="code-pre scroller" id="console-pre" hidden><code id="console-output"></code></pre>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: ĐỌC CODE & TRACE TAY ==================== -->
-    <section id="view-trace" role="tabpanel" aria-labelledby="nav-trace" class="view-pane view-padded" hidden>
-      <div class="trace-layout">
-        <aside class="pane-card trace-sidebar scroller" aria-label="Danh sách 15 bài Đọc Code">
-          <div class="trace-side-head">
-            <h2>15 Bài Trace Output</h2>
-            <select id="trace-topic-filter" class="select-compact" aria-label="Lọc chuyên đề Trace">
-              <option value="all">Tất cả chuyên đề</option>
-            </select>
-          </div>
-          <div id="trace-list" class="trace-list"></div>
-        </aside>
-
-        <div class="pane-card trace-workspace">
-          <div class="trace-top">
-            <div>
-              <div class="prob-badges" id="trace-badges"></div>
-              <h1 id="trace-title" class="prob-heading">Chọn bài đọc code</h1>
-            </div>
-            <div class="trace-nav-btns">
-              <button type="button" id="trace-prev-btn" class="btn-outline">&larr; Bài trước</button>
-              <button type="button" id="trace-next-btn" class="btn-outline">Bài sau &rarr;</button>
-            </div>
-          </div>
-
-          <div class="spec-box">
-            <div class="spec-box-title">ĐOẠN CHƯƠNG TRÌNH CẦN TRACE TAY</div>
-            <pre role="region" aria-label="Mã nguồn cần đoán kết quả" tabindex="0" class="code-pre scroller"><code id="trace-code"></code></pre>
-          </div>
-
-          <div class="trace-answer-box">
-            <label for="trace-user-input" class="spec-box-title">NHẬP KẾT QUẢ IN RA MÀN HÌNH (OUTPUT DỰ ĐOÁN CỦA BẠN)</label>
-            <textarea id="trace-user-input" class="scratch-textarea" rows="3" spellcheck="false" placeholder="Nhập chính xác các dòng được print() ra màn hình..."></textarea>
-            <div class="trace-actions">
-              <button type="button" id="trace-check-btn" class="btn-green">&#10003; Kiểm tra đáp án</button>
-              <button type="button" id="trace-run-btn" class="btn-dark">&#9654; Chạy thật trên Sandbox</button>
-            </div>
-          </div>
-
-          <details class="hint-details" id="trace-hint-details">
-            <summary>Xem gợi ý phân tích</summary>
-            <p id="trace-hint-text" class="muted-text"></p>
-          </details>
-
-          <div id="trace-feedback" class="trace-feedback" hidden></div>
-        </div>
+    <!-- ====================================================================== -->
+    <!-- BÊN 2: LUYỆN TẬP & THI THỬ (4 CHẾ ĐỘ CON)                              -->
+    <!-- ====================================================================== -->
+    <section id="panel-practice" role="tabpanel" aria-labelledby="pillar-practice" class="pillar-panel" hidden>
+      <!-- Thanh chọn 4 chế độ con bên Luyện tập -->
+      <div class="practice-subnav" role="tablist" aria-label="Chế độ luyện tập và thi thử">
+        <button type="button" role="tab" id="sub-exam" aria-selected="true" class="sub-tab active">
+          <span aria-hidden="true">&#9201;</span>
+          <span>Thi Thử 75p (Chuẩn Đề Thật)</span>
+          <span class="sub-chip">40 TN 7đ + 1 TL 3đ</span>
+        </button>
+        <button type="button" role="tab" id="sub-mcq" aria-selected="false" class="sub-tab">
+          <span aria-hidden="true">&#9745;</span>
+          <span>Trắc Nghiệm &amp; Hình Biểu Đồ</span>
+          <span class="sub-chip" id="chip-mcq-total">220 câu</span>
+        </button>
+        <button type="button" role="tab" id="sub-oop" aria-selected="false" class="sub-tab">
+          <span aria-hidden="true">&#8984;</span>
+          <span>Luyện Tự Luận OOP</span>
+          <span class="sub-chip">6 đề · Sandbox</span>
+        </button>
+        <button type="button" role="tab" id="sub-trace" aria-selected="false" class="sub-tab">
+          <span aria-hidden="true">&#9998;</span>
+          <span>Đọc Code &amp; Trace Tay</span>
+          <span class="sub-chip">20 bài</span>
+        </button>
       </div>
-    </section>
 
-    <!-- ==================== VIEW 3: TRẮC NGHIỆM (CHẾ ĐỘ LUYỆN TẬP) ==================== -->
-    <section id="view-mcq" role="tabpanel" aria-labelledby="nav-mcq" class="view-pane view-padded" hidden>
-      <div class="mcq-layout">
-        <div class="mcq-main">
-          <div class="pane-card mcq-toolbar">
-            <div class="mcq-toolbar-top">
-              <div>
-                <h1 class="prob-heading">Luyện Trắc Nghiệm (120 câu · Phản hồi tức thì)</h1>
-                <p class="muted-text">Chọn đáp án để xem đúng/sai và giải thích ngay lập tức theo từng chuyên đề.</p>
-              </div>
-              <div class="mcq-stats-row">
-                <span class="stat-chip stat-green" id="mcq-correct-chip">Đúng: 0</span>
-                <span class="stat-chip stat-red" id="mcq-wrong-chip">Sai: 0</span>
-                <button type="button" id="mcq-reset-wrong-btn" class="btn-outline">Làm lại câu sai</button>
-                <button type="button" id="mcq-shuffle-btn" class="btn-outline">Trộn câu</button>
-              </div>
-            </div>
+      <!-- ==================== SUB-VIEW 1: THI THỬ 75P CHUẨN ĐỀ THẬT ==================== -->
+      <div id="view-exam" role="tabpanel" aria-labelledby="sub-exam" class="view-pane view-padded">
+        <div id="exam-lobby" class="exam-lobby">
+          <div class="pane-card lobby-hero">
+            <span class="pill-badge pill-amber">Cấu trúc đề thi chính thức IPPA233277</span>
+            <h1>Phòng Thi Thử 75 Phút · 40 Câu TN (7đ) + 1 Câu Tự Luận (3đ)</h1>
+            <p class="muted-text">
+              Rút đề ngẫu nhiên tuân thủ <strong>100% ma trận đề thi thật</strong>: 20 câu Lý thuyết (15 cơ bản + 5 Packages) +
+              20 câu Thực hành (6 console/return/lưu đồ + 2 biểu đồ Matplotlib + 6 điền code + 6 tìm dòng lỗi) + 1 câu Tự luận OOP chấm tự động.
+              Được tham khảo 01 tờ giấy A4 viết tay (xem ở mục <strong>Lý Thuyết → Tờ A4</strong>).
+            </p>
 
-            <div class="mcq-filters-row">
-              <select id="mcq-topic-filter" class="select-compact" aria-label="Lọc theo chuyên đề">
-                <option value="all">Tất cả chuyên đề (120)</option>
-              </select>
-              <select id="mcq-diff-filter" class="select-compact" aria-label="Lọc theo độ khó">
-                <option value="all">Mọi độ khó</option>
-                <option value="Cơ bản">Cơ bản</option>
-                <option value="Trung bình">Trung bình</option>
-                <option value="Vận dụng">Vận dụng</option>
-              </select>
-              <select id="mcq-status-filter" class="select-compact" aria-label="Lọc theo trạng thái">
-                <option value="all">Tất cả trạng thái</option>
-                <option value="unanswered">Chưa làm</option>
-                <option value="wrong">Đang làm sai</option>
-                <option value="flagged">Đã đánh dấu</option>
-              </select>
-              <div class="view-toggle" role="group" aria-label="Kiểu hiển thị">
-                <button type="button" id="mcq-single-btn" class="chip-tab active" aria-pressed="true">Từng câu</button>
-                <button type="button" id="mcq-all-btn" class="chip-tab" aria-pressed="false">Danh sách</button>
+            <div class="matrix-grid">
+              <div class="matrix-card">
+                <div class="matrix-title">Phần A · 20 câu Lý thuyết</div>
+                <ul>
+                  <li><strong>15 câu</strong> khái niệm cơ bản (Thuật toán, Biến/Toán tử, Chuỗi/Rẽ nhánh/Lặp, List/Tuple/Set/Dict, Hàm, Module/Package, Class)</li>
+                  <li><strong>5 câu</strong> Python Packages (NumPy, Matplotlib, Pandas)</li>
+                </ul>
+              </div>
+              <div class="matrix-card">
+                <div class="matrix-title">Phần B · 20 câu Thực hành</div>
+                <ul>
+                  <li><strong>6 câu</strong> kết quả console / return (Hàm, Class, NumPy, Pandas, Lưu đồ)</li>
+                  <li><strong>2 câu</strong> kết quả hình ảnh biểu đồ Matplotlib</li>
+                  <li><strong>6 câu</strong> điền thêm code vào chỗ trống (<code>_____</code>)</li>
+                  <li><strong>6 câu</strong> tìm dòng bị báo lỗi khi chạy (<code>[1]..[5]</code>)</li>
+                </ul>
+              </div>
+              <div class="matrix-card">
+                <div class="matrix-title">Phần C · 1 câu Tự luận OOP (3đ)</div>
+                <ul>
+                  <li>Đề nhiều ý chuẩn cô Thể, có UML &amp; test tự động Sandbox Python</li>
+                  <li>Quy đổi thang điểm thật: <strong>7.0đ TN + 3.0đ Tự luận = 10.0đ</strong></li>
+                </ul>
               </div>
             </div>
 
-            <div class="progress-row">
-              <label for="mcq-progress" class="muted-text">Tiến độ: <strong id="mcq-progress-label">0 / 120 câu</strong></label>
-              <progress id="mcq-progress" value="0" max="120"></progress>
+            <div class="lobby-config">
+              <label for="exam-oop-picker">Chọn bài Tự luận OOP (3 điểm):</label>
+              <select id="exam-oop-picker" class="select-compact">
+                <option value="random">Ngẫu nhiên trong 6 đề OOP</option>
+              </select>
+              <button type="button" id="start-exam-btn" class="btn-green btn-lg">&#9654; Bắt đầu thi thử (75:00)</button>
             </div>
           </div>
 
-          <div id="mcq-cards-host" class="mcq-cards-host"></div>
-
-          <div id="mcq-pager" class="mcq-pager">
-            <button type="button" id="mcq-prev-btn" class="btn-outline">&larr; Câu trước</button>
-            <span class="kbd-hint">Phím tắt: <code>1-4</code> chọn &bull; <code>&larr;/&rarr;</code> chuyển câu &bull; <code>F</code> đánh dấu</span>
-            <button type="button" id="mcq-next-btn" class="btn-outline">Câu sau &rarr;</button>
+          <div class="pane-card lobby-history">
+            <h2>Lịch sử các lần thi thử</h2>
+            <div id="exam-history-list" class="history-list"></div>
           </div>
         </div>
 
-        <aside class="pane-card mcq-nav-card" aria-label="Bảng 120 câu hỏi">
-          <div class="nav-card-head">
-            <h2>Bảng 120 câu</h2>
-            <span id="mcq-flag-count" class="muted-text">0 đánh dấu</span>
-          </div>
-          <div class="legend-row">
-            <span class="legend-item"><i class="l-dot dot-curr"></i>Đang xem</span>
-            <span class="legend-item"><i class="l-dot dot-ok"></i>Đúng</span>
-            <span class="legend-item"><i class="l-dot dot-err"></i>Sai</span>
-            <span class="legend-item"><i class="l-dot dot-flg"></i>Đánh dấu</span>
-          </div>
-          <div id="mcq-grid" class="mcq-grid scroller"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: THI THỬ 90 PHÚT ==================== -->
-    <section id="view-exam" role="tabpanel" aria-labelledby="nav-exam" class="view-pane view-padded" hidden>
-      <!-- Trạng thái 1: Phòng chờ bắt đầu thi (Mặc định) -->
-      <div id="exam-lobby" class="exam-lobby">
-        <div class="pane-card lobby-hero">
-          <div class="lobby-badge">Mô phỏng đề thi thật · IPPA233277</div>
-          <h1>Phòng Thi Thử Cuối Kỳ Python (90 phút)</h1>
-          <p class="muted-text">Đề thi được hệ thống rút ngẫu nhiên cân đối từ ngân hàng <strong>120 câu trắc nghiệm</strong> theo đúng tỷ lệ 8 chương, kết hợp <strong>1 câu tự luận OOP nhiều ý</strong> có chấm test cases tự động.</p>
-
-          <div class="lobby-stats">
-            <div class="lobby-stat-card">
-              <div class="stat-num">50 câu</div>
-              <div class="muted-text">Trắc nghiệm (50% điểm)</div>
+        <!-- Đang làm bài thi 75p -->
+        <div id="exam-active" class="exam-active" hidden>
+          <div class="exam-bar">
+            <div class="exam-bar-left">
+              <strong id="exam-timer" class="timer-pill">75:00</strong>
+              <span id="exam-progress-text" class="muted-text">Trắc nghiệm: 0/40</span>
             </div>
-            <div class="lobby-stat-card">
-              <div class="stat-num">1 bài OOP</div>
-              <div class="muted-text">Nhiều ý a–f (50% điểm)</div>
+            <div class="exam-bar-center">
+              <button type="button" id="ex-part1-btn" class="seg-btn active">Phần 1: 40 Câu TN (7đ)</button>
+              <button type="button" id="ex-part2-btn" class="seg-btn">Phần 2: Tự Luận OOP (3đ)</button>
             </div>
-            <div class="lobby-stat-card">
-              <div class="stat-num">90 phút</div>
-              <div class="muted-text">Ẩn đáp án cho tới khi nộp</div>
+            <div class="exam-bar-right">
+              <button type="button" id="cancel-exam-btn" class="btn-outline">Thoát đề</button>
+              <button type="button" id="submit-exam-btn" class="btn-green">&#10003; Nộp bài &amp; Chấm điểm</button>
             </div>
           </div>
 
-          <div class="lobby-config">
-            <label for="exam-oop-picker" class="spec-box-title">CHỌN DẠNG BÀI TỰ LUẬN OOP TRONG ĐỀ THI:</label>
-            <select id="exam-oop-picker" class="select-compact">
-              <option value="random">Ngẫu nhiên trong 6 đề OOP</option>
-            </select>
-            <button type="button" id="start-exam-btn" class="btn-green btn-lg">&#9654; Bắt đầu làm bài thi (90:00)</button>
-          </div>
-        </div>
-
-        <div class="pane-card lobby-history">
-          <h2>Lịch sử các lần thi thử</h2>
-          <div id="exam-history-box" class="table-wrap"></div>
-        </div>
-      </div>
-
-      <!-- Trạng thái 2: Đang làm bài thi 90 phút -->
-      <div id="exam-active" class="exam-active" hidden>
-        <div class="pane-card exam-bar">
-          <div class="exam-bar-left">
-            <span class="status-pill"><span class="status-dot dot-blue" aria-hidden="true"></span>Đang thi thử</span>
-            <div class="view-toggle" role="group" aria-label="Chuyển phần trong bài thi">
-              <button type="button" id="ex-part1-btn" class="chip-tab active">Phần I: 50 câu TN (<span id="ex-ans-count">0</span>/50)</button>
-              <button type="button" id="ex-part2-btn" class="chip-tab">Phần II: Tự luận OOP</button>
+          <div id="ex-part1-view" class="mcq-layout">
+            <aside class="pane-card mcq-sidebar scroller">
+              <div class="spec-box-title">PHIẾU TRẢ LỜI (40 CÂU)</div>
+              <div id="ex-grid" class="num-grid"></div>
+            </aside>
+            <div class="mcq-main">
+              <div id="ex-q-card"></div>
+              <div class="pager-row">
+                <button type="button" id="ex-prev-btn" class="btn-outline">&larr; Câu trước</button>
+                <button type="button" id="ex-next-btn" class="btn-outline">Câu tiếp &rarr;</button>
+              </div>
             </div>
           </div>
-          <div class="exam-bar-right">
-            <div class="timer-pill" id="exam-timer-pill">
-              <span class="status-dot dot-green" aria-hidden="true"></span>
-              <span id="exam-timer-text">90:00</span>
-            </div>
-            <button type="button" id="cancel-exam-btn" class="btn-outline">Thoát đề</button>
-            <button type="button" id="submit-exam-btn" class="btn-green">Nộp bài thi</button>
-          </div>
-        </div>
 
-        <div id="exam-part1" class="mcq-layout">
-          <div class="mcq-main">
-            <div id="exam-mcq-host" class="mcq-cards-host"></div>
-            <div class="mcq-pager">
-              <button type="button" id="ex-prev-btn" class="btn-outline">&larr; Câu trước</button>
-              <span class="muted-text" id="ex-pos-label">Câu 1 / 50</span>
-              <button type="button" id="ex-next-btn" class="btn-outline">Câu sau &rarr;</button>
-            </div>
-          </div>
-          <aside class="pane-card mcq-nav-card" aria-label="Điều hướng 50 câu đề thi">
-            <div class="nav-card-head"><h2>50 câu đề thi</h2></div>
-            <div id="ex-grid" class="mcq-grid scroller"></div>
-          </aside>
-        </div>
-
-        <div id="exam-part2" class="exam-oop-wrap" hidden>
-          <div class="ide-split">
-            <article class="pane-card left-pane inner-body scroller">
+          <div id="ex-part2-view" class="exam-oop-grid" hidden>
+            <article class="pane-card inner-body scroller">
               <h2 id="ex-oop-title" class="prob-heading"></h2>
               <p id="ex-oop-summary" class="prob-summary"></p>
-              <div class="spec-box">
-                <div class="spec-box-title">ĐẶC TẢ CÔNG THỨC</div>
-                <div class="table-wrap">
-                  <table class="spec-table">
-                    <thead id="ex-oop-thead"></thead>
-                    <tbody id="ex-oop-tbody"></tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="spec-box">
-                <div class="spec-box-title">YÊU CẦU TỪNG Ý</div>
-                <ul id="ex-oop-reqs" class="req-list"></ul>
-              </div>
+              <div class="table-wrap"><table class="spec-table"><thead id="ex-oop-thead"></thead><tbody id="ex-oop-tbody"></tbody></table></div>
+              <ul id="ex-oop-reqs" class="req-list"></ul>
             </article>
-            <div class="split-resizer" aria-hidden="true"></div>
-            <div class="right-pane">
-              <div class="pane-card editor-card">
-                <div class="editor-head">
-                  <span class="lang-tag">Python 3 · Bài làm thi thử</span>
-                  <button type="button" id="ex-run-btn" class="btn-dark">&#9654; Chạy thử</button>
+            <div class="pane-card exam-editor-pane">
+              <div class="editor-head">
+                <span class="lang-tag">Python 3 · Phần Tự Luận (3.0 điểm)</span>
+                <button type="button" id="ex-run-btn" class="btn-dark">&#9654; Chạy thử nhanh</button>
+              </div>
+              <textarea id="ex-code-editor" class="exam-textarea" spellcheck="false" aria-label="Trình soạn thảo phần tự luận OOP"></textarea>
+              <pre class="code-pre scroller exam-console"><code id="ex-console-out">Kết quả chạy thử sẽ hiện tại đây...</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="exam-result" class="exam-result" hidden></div>
+      </div>
+
+      <!-- ==================== SUB-VIEW 2: TRẮC NGHIỆM 220 CÂU (0ms INSTANT) ==================== -->
+      <div id="view-mcq" role="tabpanel" aria-labelledby="sub-mcq" class="view-pane view-padded" hidden>
+        <div class="pane-card mcq-toolbar">
+          <div class="filter-row">
+            <label for="mcq-group-filter" class="visually-hidden">Lọc theo dạng đề thi</label>
+            <select id="mcq-group-filter" class="select-compact">
+              <option value="all">Tất cả 6 dạng đề thi</option>
+            </select>
+            <label for="mcq-topic-filter" class="visually-hidden">Lọc theo chương</label>
+            <select id="mcq-topic-filter" class="select-compact">
+              <option value="all">Tất cả chuyên đề</option>
+            </select>
+            <label for="mcq-diff-filter" class="visually-hidden">Lọc độ khó</label>
+            <select id="mcq-diff-filter" class="select-compact">
+              <option value="all">Mọi độ khó</option>
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Vận dụng">Vận dụng</option>
+            </select>
+            <label for="mcq-status-filter" class="visually-hidden">Lọc trạng thái</label>
+            <select id="mcq-status-filter" class="select-compact">
+              <option value="all">Mọi trạng thái</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Làm sai</option>
+              <option value="flagged">Đã đánh dấu</option>
+            </select>
+            <input type="search" id="mcq-search" class="search-input search-inline" placeholder="Tìm từ khóa..." aria-label="Tìm câu hỏi trắc nghiệm">
+            <div class="seg-group" role="group" aria-label="Chế độ xem">
+              <button type="button" id="mcq-single-btn" class="seg-btn active" aria-pressed="true">Từng câu</button>
+              <button type="button" id="mcq-all-btn" class="seg-btn" aria-pressed="false">Danh sách</button>
+            </div>
+            <button type="button" id="mcq-shuffle-btn" class="btn-outline">Trộn câu</button>
+            <button type="button" id="mcq-reset-wrong-btn" class="btn-outline">Làm lại câu sai</button>
+          </div>
+          <div class="mcq-stats-bar">
+            <span class="pill-badge pill-green" id="mcq-correct-chip">Đúng: 0</span>
+            <span class="pill-badge pill-amber" id="mcq-wrong-chip">Sai: 0</span>
+            <span class="pill-badge pill-neutral" id="mcq-flag-count">0 đánh dấu</span>
+            <progress id="mcq-progress" max="220" value="0" class="progress-bar"></progress>
+            <span id="mcq-progress-label" class="muted-text">0 / 220 câu</span>
+          </div>
+        </div>
+
+        <div class="mcq-layout">
+          <aside class="pane-card mcq-sidebar scroller" aria-label="Bảng chọn nhanh câu hỏi">
+            <div class="spec-box-title">BẢNG CÂU HỎI (<span id="mcq-filtered-count">220</span>)</div>
+            <div id="mcq-grid" class="num-grid"></div>
+          </aside>
+          <div class="mcq-main">
+            <div id="mcq-cards-host" class="mcq-cards-host"></div>
+            <div id="mcq-pager" class="pager-row">
+              <button type="button" id="mcq-prev-btn" class="btn-outline">&larr; Câu trước</button>
+              <span class="kbd-hint">Phím tắt: 1–4 chọn đáp án · &larr;/&rarr; chuyển câu · F đánh dấu</span>
+              <button type="button" id="mcq-next-btn" class="btn-outline">Câu tiếp &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-VIEW 3: LUYỆN CODE OOP (6 ĐỀ + SANDBOX) ==================== -->
+      <div id="view-oop" role="tabpanel" aria-labelledby="sub-oop" class="view-pane" hidden>
+        <div class="sub-toolbar">
+          <div class="sub-left">
+            <button type="button" id="open-drawer-btn" class="btn-outline">
+              <span aria-hidden="true">&#9776;</span>
+              <span>Danh sách bài OOP</span>
+              <span class="mini-count" id="oop-total-count">6</span>
+            </button>
+            <div class="prev-next-group">
+              <button type="button" id="oop-prev-btn" class="icon-square-btn" aria-label="Bài OOP trước">&lt;</button>
+              <button type="button" id="oop-next-btn" class="icon-square-btn" aria-label="Bài OOP tiếp theo">&gt;</button>
+            </div>
+            <span id="oop-breadcrumb" class="sub-title">OOP01</span>
+          </div>
+          <div class="sub-center">
+            <button type="button" id="run-code-btn" class="btn-dark" title="Ctrl + Enter">&#9654; Chạy thử</button>
+            <button type="button" id="grade-code-btn" class="btn-green" title="Ctrl + Shift + Enter">&#10003; Chấm bài</button>
+          </div>
+          <div class="sub-right">
+            <span class="kbd-hint">Ctrl+Enter: Chạy · Ctrl+Shift+Enter: Chấm</span>
+          </div>
+        </div>
+
+        <div class="ide-split" id="ide-split">
+          <article class="pane-card left-pane">
+            <div class="inner-tabs" role="tablist" aria-label="Thông tin bài tập OOP">
+              <button type="button" role="tab" id="ltab-desc" aria-selected="true" class="inner-tab active">Đề bài</button>
+              <button type="button" role="tab" id="ltab-uml" aria-selected="false" class="inner-tab">Gợi ý &amp; UML</button>
+              <button type="button" role="tab" id="ltab-sol" aria-selected="false" class="inner-tab">Lời giải mẫu</button>
+              <button type="button" role="tab" id="ltab-hist" aria-selected="false" class="inner-tab">Lịch sử <span class="mini-count" id="hist-count">0</span></button>
+            </div>
+
+            <div id="lpanel-desc" class="inner-body scroller">
+              <h1 id="prob-title" class="prob-heading">Đang tải đề bài...</h1>
+              <div class="prob-badges" id="prob-badges"></div>
+              <p id="prob-summary" class="prob-summary"></p>
+              <div class="spec-box">
+                <div class="spec-box-title">ĐẶC TẢ LỚP &amp; CÔNG THỨC</div>
+                <div class="table-wrap"><table class="spec-table"><thead id="prob-spec-head"></thead><tbody id="prob-spec-body"></tbody></table></div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">YÊU CẦU CHI TIẾT TỪNG Ý</div>
+                <ul id="prob-req-list" class="req-list"></ul>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-head">
+                  <span class="spec-box-title">VÍ DỤ CHẠY THỬ (TỰ TEST)</span>
+                  <button type="button" id="load-sample-btn" class="link-action-btn">&#8627; Nạp vào Tự chạy thử</button>
                 </div>
-                <div class="editor-body">
-                  <textarea id="ex-code-editor" class="scratch-textarea exam-code-area" spellcheck="false" aria-label="Soạn thảo bài thi OOP"></textarea>
+                <pre role="region" tabindex="0" class="code-pre scroller"><code id="prob-sample-code"></code></pre>
+              </div>
+            </div>
+
+            <div id="lpanel-uml" class="inner-body scroller" hidden>
+              <div class="spec-box">
+                <div class="spec-box-title">SƠ ĐỒ LỚP UML &amp; QUAN HỆ</div>
+                <pre role="region" tabindex="0" class="uml-pre scroller"><code id="prob-uml"></code></pre>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-title">GỢI Ý GIẢI QUYẾT TỪNG Ý</div>
+                <div id="prob-hints" class="hints-stack"></div>
+              </div>
+            </div>
+
+            <div id="lpanel-sol" class="inner-body scroller" hidden>
+              <div class="sol-toolbar">
+                <span class="muted-text">Lời giải chuẩn đạt 10/10 điểm tất cả test cases.</span>
+                <div class="sol-actions">
+                  <button type="button" id="copy-sol-btn" class="btn-outline">Sao chép</button>
+                  <button type="button" id="apply-sol-btn" class="btn-green">Nạp vào Editor</button>
                 </div>
               </div>
-              <div class="pane-card dock-card">
-                <div class="dock-head"><strong>Console Output (Chạy thử trong phòng thi)</strong></div>
-                <div class="dock-body scroller">
-                  <pre role="region" aria-label="Kết quả chạy thử trong phòng thi" tabindex="0" class="code-pre"><code id="ex-console-out">Nhấn Chạy thử để kiểm tra code của bạn trước khi nộp bài.</code></pre>
+              <pre role="region" tabindex="0" class="code-pre scroller"><code id="prob-solution-code"></code></pre>
+            </div>
+
+            <div id="lpanel-hist" class="inner-body scroller" hidden>
+              <div id="prob-history-list" class="history-list"></div>
+            </div>
+          </article>
+
+          <div class="split-resizer" id="split-resizer" role="separator" aria-orientation="vertical" tabindex="0"></div>
+
+          <div class="right-pane">
+            <div class="pane-card editor-card">
+              <div class="editor-head">
+                <div class="editor-head-left">
+                  <span class="lang-tag">Python 3</span>
+                  <select id="template-select" class="select-compact" aria-label="Chọn mẫu code">
+                    <option value="starter">Khung mẫu bài này</option>
+                    <option value="abc">Khung ABC + @property</option>
+                    <option value="basic">Khung Class cơ bản</option>
+                  </select>
+                  <button type="button" id="apply-template-btn" class="link-action-btn">Áp dụng mẫu</button>
                 </div>
+                <div class="editor-head-right">
+                  <span id="save-indicator" class="save-state">Đã lưu</span>
+                  <button type="button" id="font-dec-btn" class="mini-tool-btn" aria-label="Giảm cỡ chữ">A-</button>
+                  <button type="button" id="font-inc-btn" class="mini-tool-btn" aria-label="Tăng cỡ chữ">A+</button>
+                  <button type="button" id="copy-editor-btn" class="mini-tool-btn" title="Sao chép code" aria-label="Sao chép code">&#10063;</button>
+                  <button type="button" id="download-py-btn" class="mini-tool-btn" title="Tải file .py" aria-label="Tải file Python">&#8681;</button>
+                </div>
+              </div>
+              <div class="editor-body" id="editor-body">
+                <textarea id="code-editor" aria-label="Trình soạn thảo code Python" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="pane-card dock-card">
+              <div class="dock-head">
+                <div class="inner-tabs" role="tablist">
+                  <button type="button" role="tab" id="dtab-tests" aria-selected="true" class="inner-tab active">Test Cases</button>
+                  <button type="button" role="tab" id="dtab-scratch" aria-selected="false" class="inner-tab">Tự chạy thử</button>
+                  <button type="button" role="tab" id="dtab-result" aria-selected="false" class="inner-tab">Kết quả chấm</button>
+                </div>
+                <span id="dock-status-text" class="dock-status">Chưa chạy test</span>
+              </div>
+              <div id="dpanel-tests" class="dock-body scroller">
+                <div id="test-pills-row" class="test-pills-row"></div>
+                <div id="test-detail-box" class="test-detail-box"></div>
+              </div>
+              <div id="dpanel-scratch" class="dock-body scroller" hidden>
+                <div class="scratch-head">
+                  <label for="scratch-editor" class="muted-text">Viết đoạn kiểm tra nhanh bên dưới rồi bấm <strong>Chạy thử</strong>:</label>
+                  <button type="button" id="clear-scratch-btn" class="link-action-btn">Xóa test</button>
+                </div>
+                <textarea id="scratch-editor" class="scratch-textarea" rows="5" spellcheck="false"></textarea>
+              </div>
+              <div id="dpanel-result" class="dock-body scroller" hidden>
+                <div id="grade-banner" class="grade-banner muted-text">Nhấn Chạy thử hoặc Chấm bài để xem kết quả.</div>
+                <div id="grade-cases-list" class="grade-cases-list"></div>
+                <pre role="region" tabindex="0" class="code-pre scroller" id="console-pre" hidden><code id="console-output"></code></pre>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Trạng thái 3: Kết quả & Chữa bài thi thử -->
-      <div id="exam-result" class="exam-result" hidden></div>
+      <!-- ==================== SUB-VIEW 4: ĐỌC CODE & TRACE TAY (20 BÀI) ==================== -->
+      <div id="view-trace" role="tabpanel" aria-labelledby="sub-trace" class="view-pane view-padded" hidden>
+        <div class="trace-layout">
+          <aside class="pane-card trace-sidebar scroller">
+            <div class="trace-side-head">
+              <h2>20 Bài Trace Output</h2>
+              <select id="trace-topic-filter" class="select-compact" aria-label="Lọc chuyên đề Trace">
+                <option value="all">Tất cả chuyên đề</option>
+              </select>
+            </div>
+            <div id="trace-list" class="trace-list"></div>
+          </aside>
+
+          <div class="pane-card trace-workspace">
+            <div class="trace-top">
+              <div>
+                <div class="prob-badges" id="trace-badges"></div>
+                <h1 id="trace-title" class="prob-heading">Chọn bài đọc code</h1>
+              </div>
+              <div class="trace-nav-btns">
+                <button type="button" id="trace-prev-btn" class="btn-outline">&larr; Bài trước</button>
+                <button type="button" id="trace-next-btn" class="btn-outline">Bài sau &rarr;</button>
+              </div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-title">ĐOẠN CHƯƠNG TRÌNH CẦN TRACE TAY</div>
+              <pre role="region" tabindex="0" class="code-pre scroller"><code id="trace-code"></code></pre>
+            </div>
+            <div class="trace-answer-box">
+              <label for="trace-user-input" class="spec-box-title">NHẬP KẾT QUẢ IN RA MÀN HÌNH (OUTPUT DỰ ĐOÁN)</label>
+              <textarea id="trace-user-input" class="scratch-textarea" rows="3" spellcheck="false" placeholder="Nhập chính xác các dòng print()..."></textarea>
+              <div class="trace-actions">
+                <button type="button" id="trace-check-btn" class="btn-green">&#10003; Kiểm tra ngay (0ms)</button>
+                <button type="button" id="trace-run-btn" class="btn-dark">&#9654; Chạy thật trên Sandbox</button>
+              </div>
+            </div>
+            <details class="hint-details" id="trace-hint-details">
+              <summary>Xem gợi ý phân tích</summary>
+              <p id="trace-hint-text" class="muted-text"></p>
+            </details>
+            <div id="trace-feedback" class="trace-feedback" hidden></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <div id="live-status" class="visually-hidden" aria-live="polite"></div>
-
-  <!-- Slide-over Drawer chọn 6 bài OOP -->
-  <dialog id="drawer-dialog" class="drawer-dialog" closedby="any" aria-labelledby="drawer-title">
-    <div class="drawer-head">
-      <h1 id="drawer-title" class="dialog-title">Danh sách bài OOP (6 bài)</h1>
-      <form method="dialog">
-        <button type="submit" value="close" class="btn-outline" autofocus>Đóng</button>
-      </form>
+  <!-- ==================== NATIVE DIALOGS ==================== -->
+  <dialog id="drawer-dialog" class="modal-dialog drawer-dialog" closedby="any" aria-labelledby="drawer-title">
+    <div class="dialog-head">
+      <h2 id="drawer-title">Danh sách 6 Đề Tự Luận OOP</h2>
+      <form method="dialog"><button type="submit" class="icon-square-btn" aria-label="Đóng">&times;</button></form>
     </div>
     <div id="drawer-list" class="drawer-list scroller"></div>
   </dialog>
 
-  <!-- Modal xác nhận nộp bài thi thử -->
-  <dialog id="submit-dialog" closedby="any" aria-labelledby="submit-dialog-title">
-    <h1 id="submit-dialog-title" class="dialog-title">Xác nhận nộp bài thi thử?</h1>
-    <p id="submit-dialog-desc" class="dialog-desc"></p>
+  <dialog id="quick-theory-dialog" class="modal-dialog quick-theory-dialog" closedby="any" aria-labelledby="qt-title">
+    <div class="dialog-head">
+      <h2 id="qt-title">&#128214; Tra cứu nhanh Lý thuyết &amp; Tờ A4</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="qt-chapter-select" class="select-compact" aria-label="Chọn chương tra cứu"></select>
+        <form method="dialog"><button type="submit" class="icon-square-btn" aria-label="Đóng">&times;</button></form>
+      </div>
+    </div>
+    <div id="qt-body" class="qt-body scroller"></div>
+  </dialog>
+
+  <dialog id="submit-dialog" class="modal-dialog" closedby="any" aria-labelledby="submit-dialog-title">
+    <h2 id="submit-dialog-title">Xác nhận nộp bài thi thử 75p</h2>
+    <p id="submit-dialog-desc" class="muted-text"></p>
     <form method="dialog" class="dialog-actions">
-      <button type="submit" value="cancel" class="btn-outline" autofocus>Tiếp tục làm bài</button>
+      <button type="submit" value="cancel" class="btn-outline">Tiếp tục làm</button>
       <button type="submit" value="confirm" class="btn-green">Nộp bài &amp; Chấm điểm</button>
     </form>
   </dialog>
 
-  <!-- Modal xác nhận thoát đề thi -->
-  <dialog id="cancel-dialog" closedby="any" aria-labelledby="cancel-dialog-title">
-    <h1 id="cancel-dialog-title" class="dialog-title">Thoát đề thi đang làm?</h1>
-    <p class="dialog-desc">Bài thi thử hiện tại sẽ bị hủy và quay lại phòng chờ đề thi.</p>
+  <dialog id="cancel-dialog" class="modal-dialog" closedby="any" aria-labelledby="cancel-dialog-title">
+    <h2 id="cancel-dialog-title">Thoát phiên thi thử?</h2>
+    <p class="muted-text">Tiến trình phiên thi thử hiện tại sẽ bị hủy nếu bạn thoát.</p>
     <form method="dialog" class="dialog-actions">
-      <button type="submit" value="cancel" class="btn-outline" autofocus>Ở lại làm tiếp</button>
-      <button type="submit" value="exit" class="btn-danger">Thoát về phòng chờ</button>
+      <button type="submit" value="stay" class="btn-outline">Ở lại làm bài</button>
+      <button type="submit" value="exit" class="btn-dark">Thoát phòng thi</button>
     </form>
   </dialog>
+
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
